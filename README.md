@@ -9,7 +9,7 @@ quem pode ser o próximo e quem promover primeiro com o orçamento disponível.
 ![Testes](https://img.shields.io/badge/testes-47%20passando-2EA44F)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
-![Tela inicial](documentacao/prints/01-inicio.png)
+![Demonstração do sistema: Início, ficha, Análises, Simulador de promoções e Visão do gestor](documentacao/demo.gif)
 
 > Empresa e dados fictícios: a Fornalle é uma fábrica de alimentos inventada, com cerca de 80 pessoas em 8 áreas.
 
@@ -77,24 +77,6 @@ Requisito: Python 3.11 ou mais novo, no Windows.
 
 Para rodar os testes, dê dois cliques em **`testar.bat`**.
 
-## Sobre mim
-
-Sou a Jéssica, com 18 anos de experiência em Comércio Exterior, Logística e Operações, formada em Análise e
-Desenvolvimento de Sistemas e em transição para Análise de Dados e BI. Este projeto junta as duas coisas:
-problemas reais de operação resolvidos com dados.
-
-[github.com/Jessica-Fuentess](https://github.com/Jessica-Fuentess)
-
 ---
 
-### English summary
-
-**Fornalle People Hub** turns an HR spreadsheet into a decision dashboard for a fictional food company
-(~80 employees): overdue vacation costs, why people leave, who is at risk of leaving next, and who to promote first
-within a monthly budget. Built with **Python, pandas, openpyxl and Flask** plus plain HTML/CSS/JS. It runs locally
-with no database, writes back to Excel safely (backup + change log), and has **47 automated tests**.
-Key findings: R$ 35,952.42 in overdue vacation pay, 9 of 17 exits to competitor offers, and 15 active employees
-matching the profile of those who left. Built in partnership with **Claude Code**. Run `iniciar.bat` and log in
-with `fornalle` / `fornalle2026`.
-
-MIT License · all people and figures are fictional.
+Licença MIT · empresa, pessoas e números fictícios.
