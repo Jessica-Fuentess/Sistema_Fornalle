@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornalle · Entrar</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body class="tela-login">
+  <!-- Lado da marca: logo e nome da Fornalle -->
+  <section class="login-marca">
+    <div class="marca">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#B93A16"/><path d="M13 9.5v17M13 9.5h10M13 17.5h7.5" fill="none" stroke="#F8F7F4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <strong>Fornalle</strong>
+        <span>Pessoas e gestão</span>
+      </div>
+    </div>
+    <div>
+      <h1>Central de Pessoas da Fornalle</h1>
+      <p>Equipes, férias, promoções e risco de saída, direto da planilha de RH.</p>
+    </div>
+    <small>Projeto de portfólio de Jéssica · dados fictícios · roda só neste computador</small>
+  </section>
+
+  <!-- Lado do formulário: ele é enviado ao servidor (POST /login), que confere a senha. -->
+  <main class="login-caixa">
+    <form class="login-form" method="post" action="/login">
+      <h2>Entrar</h2>
+      <p class="subtitulo">Use o usuário e a senha da Central de Pessoas.</p>
+      <p id="login-erro" class="login-erro" role="alert" hidden>Usuário ou senha incorretos. Tente de novo.</p>
+      <label>Usuário
+        <input name="usuario" autocomplete="username" required autofocus>
+      </label>
+      <label>Senha
+        <input name="senha" type="password" autocomplete="current-password" required>
+      </label>
+      <input type="hidden" name="proximo" id="proximo">
+      <button class="botao-primario" type="submit">Entrar</button>
+      <p class="login-nota">A Fornalle e todas as pessoas deste sistema são fictícias, criadas para demonstração.</p>
+    </form>
+  </main>
+
+  <script>
+    // Só leitura do endereço: mostra o aviso de erro e guarda para qual tela voltar depois de entrar.
+    const parametros = new URLSearchParams(location.search);
+    document.getElementById("login-erro").hidden = !parametros.has("erro");
+    document.getElementById("proximo").value = parametros.get("proximo") || "/";
+  </script>
+</body>
+</html>

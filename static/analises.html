@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornalle · Análises</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  <aside class="menu">
+    <div class="marca">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#B93A16"/><path d="M13 9.5v17M13 9.5h10M13 17.5h7.5" fill="none" stroke="#F8F7F4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <strong>Fornalle</strong>
+        <span>Pessoas e gestão</span>
+      </div>
+    </div>
+    <nav>
+      <a href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 9.8V19h11V9.8"/></svg>
+        Início
+      </a>
+      <a class="atual" href="/analises" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16V11M12 16V6M17 16v-3.5"/></svg>
+        Análises
+      </a>
+      <a href="/simulador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+        Simulador de promoções
+      </a>
+      <a href="/gestor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>
+        Visão do gestor
+      </a>
+      <a href="/sobre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>
+        Sobre os dados
+      </a>
+    </nav>
+    <a class="sair" href="/sair">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5H6.5v15H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg>
+      Sair
+    </a>
+  </aside>
+
+  <div class="area-principal">
+    <header class="topo">
+      <p class="referencia" style="margin-right:auto">Por que as pessoas saem</p>
+    </header>
+
+    <main>
+      <h1>Análises</h1>
+      <p class="subtitulo">Por que as pessoas saem e quem pode ser o próximo. Cada ponto do gráfico é uma pessoa.</p>
+
+      <p id="aviso-erro" class="aviso erro" hidden></p>
+
+      <!-- Filtro por área: pílulas. A escolhida fica Brasa. -->
+      <div class="pilulas" id="filtro-areas" role="group" aria-label="Filtrar por área"></div>
+
+      <!-- 1. Três números no topo (todos vêm do Python: total de saídas, motivos e lista de quem está na faixa). -->
+      <section class="kpis-analise" aria-label="Resumo">
+        <div class="kpi">
+          <span class="kpi-rotulo" data-regra="saidas">Saíram</span>
+          <strong id="kpi-saidas">…</strong>
+          <small id="kpi-saidas-apoio"></small>
+        </div>
+        <div class="kpi">
+          <span class="kpi-rotulo" data-regra="saidas">Motivo mais citado</span>
+          <strong id="kpi-motivo">…</strong>
+          <small id="kpi-motivo-apoio"></small>
+        </div>
+        <div class="kpi kpi-risco">
+          <span class="kpi-rotulo" data-regra="faixa-risco">Ativos em risco hoje</span>
+          <strong id="kpi-risco">…</strong>
+          <small id="kpi-risco-apoio"></small>
+        </div>
+      </section>
+
+      <!-- 2 e 3. Gráfico grande à esquerda; conclusão curta à direita. -->
+      <section class="cartao analise">
+        <div class="analise-corpo">
+          <div class="grafico-bloco">
+            <!-- Resumo: por que saíram (barra + cartões) e quem ficou. Passar o mouse acende os pontos. -->
+            <div class="resumo-saidas" id="legenda"></div>
+            <div id="grafico" class="grafico"></div>
+          </div>
+          <aside class="leitura" aria-live="polite">
+            <span class="leitura-rotulo">Conclusão</span>
+            <h2 id="titulo-analise">…</h2>
+            <div class="o-que-fazer">
+              <span>O que fazer</span>
+              <p id="acao"></p>
+            </div>
+            <details class="analise-completa">
+              <summary>Ver a análise completa</summary>
+              <div id="paragrafos" class="paragrafos"></div>
+            </details>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 4. Tabelas, fechadas até a pessoa abrir. -->
+      <section class="cartao tabelas-analise">
+        <details class="tabela-dados" id="bloco-risco">
+          <summary>Quem está na faixa de risco <b id="qtd-risco"></b></summary>
+          <div id="lista-risco"></div>
+        </details>
+        <details class="tabela-dados">
+          <summary>Quem saiu <b id="qtd-saidas"></b></summary>
+          <div id="tabela"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <div id="fundo-ficha" class="fundo-ficha" hidden></div>
+  <aside id="ficha" class="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nome" hidden>
+    <button id="fechar-ficha" class="fechar" type="button" aria-label="Fechar ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="ficha-conteudo"></div>
+  </aside>
+
+  <div id="dica" class="dica" role="tooltip" hidden></div>
+
+  <script src="/static/js/comum.js"></script>
+  <script src="/static/js/analises.js"></script>
+</body>
+</html>

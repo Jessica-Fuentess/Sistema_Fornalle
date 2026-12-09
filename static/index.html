@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornalle · Central de Pessoas</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  <!-- Menu lateral (verde Oliva). Só mostra as telas que já existem. -->
+  <aside class="menu">
+    <div class="marca">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#B93A16"/><path d="M13 9.5v17M13 9.5h10M13 17.5h7.5" fill="none" stroke="#F8F7F4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <strong>Fornalle</strong>
+        <span>Pessoas e gestão</span>
+      </div>
+    </div>
+    <nav>
+      <a class="atual" href="/" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 9.8V19h11V9.8"/></svg>
+        Início
+      </a>
+      <a href="/analises">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16V11M12 16V6M17 16v-3.5"/></svg>
+        Análises
+      </a>
+      <a href="/simulador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+        Simulador de promoções
+      </a>
+      <a href="/gestor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>
+        Visão do gestor
+      </a>
+      <a href="/sobre">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>
+        Sobre os dados
+      </a>
+    </nav>
+    <a class="sair" href="/sair">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5H6.5v15H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg>
+      Sair
+    </a>
+  </aside>
+
+  <div class="area-principal">
+    <!-- Barra do topo: busca à esquerda, data de referência à direita. -->
+    <header class="topo">
+      <label class="busca">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg>
+        <input id="busca" type="search" placeholder="Buscar pessoa pelo nome ou cargo" autocomplete="off">
+      </label>
+    </header>
+
+    <main>
+      <h1>Visão geral</h1>
+      <p class="subtitulo">A empresa inteira de relance, com o que pede atenção agora.</p>
+
+      <p id="aviso-erro" class="aviso erro" hidden></p>
+
+      <!-- Faixa de números (Oliva). Os valores chegam do servidor e "sobem" de zero. -->
+      <section class="faixa" aria-label="Números principais">
+        <article class="numero">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c2.3 0 4 1.5 4.5 4.3"/></svg>
+          <strong id="n-ativos" class="valor">0</strong>
+          <span class="rotulo" data-regra="ativos">pessoas ativas</span>
+          <span class="apoio">quem já saiu não entra na conta</span>
+        </article>
+        <article class="numero">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4M9.5 13.5l5 4M14.5 13.5l-5 4"/></svg>
+          <strong id="n-custo" class="valor">R$ 0,00</strong>
+          <span class="rotulo" data-regra="ferias-vencidas">custo das férias vencidas</span>
+          <span class="apoio" id="apoio-custo">…</span>
+        </article>
+        <article class="numero">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.5" r="8"/><path d="M12 8v4.8l3 1.8"/></svg>
+          <strong id="n-vencendo" class="valor">0</strong>
+          <span class="rotulo" data-regra="ferias-vencendo">férias vencem em 60 dias</span>
+          <span class="apoio" id="apoio-vencendo">…</span>
+        </article>
+      </section>
+
+      <!-- Mapa (à esquerda, maior: é o elemento principal) e "Precisa de você" ao lado,
+           para os dois aparecerem sem rolar a tela (pedido da Jéssica, 08/12/2026). -->
+      <div class="painel-inicio">
+      <!-- Mapa de pessoas: o elemento principal da tela. -->
+      <section class="cartao mapa">
+        <div class="mapa-cabecalho">
+          <div>
+            <h2>Quem está na Fornalle</h2>
+            <p class="apoio-escuro">Cada círculo é uma pessoa. Passe o mouse para ver nome e cargo; clique para abrir a ficha.</p>
+          </div>
+          <ul class="legenda-alertas">
+            <li><span class="anel vencida"></span>Férias vencidas</li>
+            <li><span class="anel vencendo"></span>Vencem em 60 dias</li>
+          </ul>
+        </div>
+        <div id="mapa-areas" class="mapa-areas"></div>
+        <p id="sem-resultado" class="apoio-escuro" hidden>Ninguém encontrado com esse nome ou cargo.</p>
+      </section>
+
+      <!-- Precisa de você: quem tem férias vencidas ou vencendo, do maior custo para o menor. -->
+      <section class="cartao precisa" aria-labelledby="titulo-precisa">
+        <div class="mapa-cabecalho">
+          <div>
+            <h2 id="titulo-precisa">Precisa de você</h2>
+            <p class="apoio-escuro" id="resumo-precisa">…</p>
+          </div>
+        </div>
+        <ol id="lista-precisa" class="lista-precisa"></ol>
+        <button id="mostrar-todas" class="botao-secundario" type="button" hidden>Mostrar todas</button>
+      </section>
+
+      </div>
+
+      <ul id="avisos" class="avisos"></ul>
+    </main>
+  </div>
+
+  <!-- Ficha da pessoa: desliza por cima da tela, com o fundo escurecido. -->
+  <div id="fundo-ficha" class="fundo-ficha" hidden></div>
+  <aside id="ficha" class="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-nome" hidden>
+    <button id="fechar-ficha" class="fechar" type="button" aria-label="Fechar ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="ficha-conteudo"></div>
+  </aside>
+
+  <!-- Dica que aparece ao passar o mouse num círculo. -->
+  <div id="dica" class="dica" role="tooltip" hidden></div>
+
+  <script src="/static/js/comum.js"></script>
+  <script src="/static/js/inicio.js"></script>
+</body>
+</html>

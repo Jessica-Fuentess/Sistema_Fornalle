@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fornalle · Sobre os dados</title>
+  <link rel="stylesheet" href="/static/css/estilo.css">
+</head>
+<body>
+  <aside class="menu">
+    <div class="marca">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#B93A16"/><path d="M13 9.5v17M13 9.5h10M13 17.5h7.5" fill="none" stroke="#F8F7F4" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div>
+        <strong>Fornalle</strong>
+        <span>Pessoas e gestão</span>
+      </div>
+    </div>
+    <nav>
+      <a href="/">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 9.8V19h11V9.8"/></svg>
+        Início
+      </a>
+      <a href="/analises">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5h16M7 16V11M12 16V6M17 16v-3.5"/></svg>
+        Análises
+      </a>
+      <a href="/simulador">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h9M5 12h14M5 17h6"/><circle cx="17" cy="7" r="2"/><circle cx="14" cy="17" r="2"/></svg>
+        Simulador de promoções
+      </a>
+      <a href="/gestor">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3.5" width="14" height="17" rx="2"/><path d="M9 3.5h6v3H9zM8.5 11h7M8.5 14.5h7M8.5 18h4"/></svg>
+        Visão do gestor
+      </a>
+      <a class="atual" href="/sobre" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.8"/><path d="M5 6v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6M5 12v6c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8v-6"/></svg>
+        Sobre os dados
+      </a>
+    </nav>
+    <a class="sair" href="/sair">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4.5H6.5v15H14M10.5 12H20M16.5 8.5 20 12l-3.5 3.5"/></svg>
+      Sair
+    </a>
+  </aside>
+
+  <div class="area-principal">
+    <header class="topo">
+      <p class="referencia" style="margin-right:auto">De onde vêm os números</p>
+    </header>
+
+    <main class="sobre">
+      <h1>Sobre os dados</h1>
+      <p class="subtitulo">De onde vêm os números, como cada um é calculado e o que o sistema confere na planilha antes de confiar nela.</p>
+
+      <p id="aviso-erro" class="aviso erro" hidden></p>
+
+      <!-- 1. Caminho dos dados: da planilha até a tela (e de volta, quando uma ação grava). -->
+      <section class="cartao">
+        <h2>Como os dados chegam à tela</h2>
+        <ol class="fluxo" aria-label="Caminho dos dados">
+          <li><span class="fluxo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="16" height="17" rx="2"/><path d="M4 9h16M4 14.5h16M10 3.5v17"/></svg></span>
+            <strong>Planilha Excel</strong><small id="fluxo-arquivo">…</small></li>
+          <li><span class="fluxo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5h5.5a3 3 0 0 1 3 3V11H8a3 3 0 0 0-3 3v2.5"/><path d="M16 19.5h-5.5a3 3 0 0 1-3-3V13H16a3 3 0 0 0 3-3V7.5"/></svg></span>
+            <strong>Python + pandas</strong><small>lê as abas e aplica as regras</small></li>
+          <li><span class="fluxo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h9"/></svg></span>
+            <strong>Flask</strong><small>entrega os números em /api</small></li>
+          <li><span class="fluxo-icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="12" rx="2"/><path d="M9 20h6"/></svg></span>
+            <strong>Telas</strong><small>HTML, CSS e JavaScript só mostram</small></li>
+        </ol>
+        <p class="fluxo-volta"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4.5v4h-4"/></svg>
+          Quando alguém registra uma promoção ou programa férias, o openpyxl grava na própria planilha: confere se o Excel está fechado, faz uma cópia de segurança e anota a mudança na aba Histórico.</p>
+        <div class="fonte-dados">
+          <div class="fonte-resumo">
+            <span>Arquivo</span><strong id="arquivo">…</strong>
+            <span>Data de referência</span><strong id="referencia">…</strong>
+          </div>
+          <table class="tabela-abas">
+            <thead><tr><th>Aba</th><th>Linhas</th><th>Para que serve</th></tr></thead>
+            <tbody id="abas"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2. Conferências de qualidade. -->
+      <section class="cartao">
+        <h2>O que o sistema confere na planilha</h2>
+        <p class="apoio-escuro" id="resumo-conferencias">…</p>
+        <ul class="conferencias" id="conferencias"></ul>
+      </section>
+
+      <!-- 3. Regras de cálculo (textos gerados das constantes do código Python). -->
+      <section class="cartao">
+        <h2>Como cada número é calculado</h2>
+        <p class="apoio-escuro">As regras ficam só no Python (servicos/). A tela não calcula nada: só mostra o que recebe.</p>
+        <div class="regras" id="regras"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- comum.js espera a ficha em toda tela (aqui ela não é usada). -->
+  <div id="fundo-ficha" class="fundo-ficha" hidden></div>
+  <aside id="ficha" class="ficha" role="dialog" aria-modal="true" hidden>
+    <button id="fechar-ficha" class="fechar" type="button" aria-label="Fechar ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div id="ficha-conteudo"></div>
+  </aside>
+  <div id="dica" class="dica" role="tooltip" hidden></div>
+
+  <script src="/static/js/comum.js"></script>
+  <script src="/static/js/sobre.js"></script>
+</body>
+</html>

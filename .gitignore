@@ -1,0 +1,17 @@
+# Material que não vai para o GitHub (referências e versões antigas)
+excluir/
+
+# Instruções de trabalho do Claude Code (ficam só neste computador)
+CLAUDE.md
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Arquivos temporários do Excel
+~$*.xlsx
+
+# Cópias de segurança automáticas antes de cada gravação na planilha
+dados/copias_de_seguranca/
+*_gravando.tmp.xlsx
