@@ -1,0 +1,21 @@
+# Roda os 47 testes automáticos a cada envio para o GitHub.
+# Os testes usam uma cópia temporária da planilha (testes/base.py), então nada é alterado.
+name: Testes
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Instalar bibliotecas
+        run: pip install -r requirements.txt
+      - name: Rodar os testes
+        run: python -m unittest -v

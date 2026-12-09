@@ -6,7 +6,7 @@ quem pode ser o próximo e quem promover primeiro com o orçamento disponível.
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![pandas](https://img.shields.io/badge/pandas-150458?logo=pandas&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
-![Testes](https://img.shields.io/badge/testes-47%20passando-2EA44F)
+[![Testes](https://github.com/Jessica-Fuentess/Sistema_Fornalle/actions/workflows/testes.yml/badge.svg)](https://github.com/Jessica-Fuentess/Sistema_Fornalle/actions/workflows/testes.yml)
 ![Licença](https://img.shields.io/badge/licen%C3%A7a-MIT-blue)
 
 ![Demonstração do sistema: Início, ficha, Análises, Simulador de promoções e Visão do gestor](documentacao/demo.gif)
@@ -59,7 +59,7 @@ Excel ──► pandas (regras) ──► Flask (API JSON) ──► HTML/CSS/JS
 - **Python, pandas e openpyxl** para ler, calcular e gravar; **Flask** para servir as telas; **HTML, CSS e
   JavaScript puros**, sem frameworks e sem internet.
 - **Regras de negócio testadas:** 47 testes automáticos garantem que os indicadores validados não mudam sem ninguém
-  perceber. Eles rodam sempre numa cópia da planilha.
+  perceber. Eles rodam sozinhos no GitHub a cada envio (GitHub Actions), sempre numa cópia da planilha.
 - **Transparência:** cada número tem um ícone (i) que explica como foi calculado.
 
 ### Desenvolvido com Claude Code
