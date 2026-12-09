@@ -13,6 +13,8 @@ quem pode ser o próximo e quem promover primeiro com o orçamento disponível.
 
 > Empresa e dados fictícios: a Fornalle é uma fábrica de alimentos inventada, com cerca de 80 pessoas em 8 áreas.
 
+**Projeto irmão:** [site institucional da Fornalle](https://github.com/Jessica-Fuentess/Site_Fornalle), com catálogo, simulador de pedidos e painel de indicadores ([ver no ar](https://jessica-fuentess.github.io/Site_Fornalle/)).
+
 ## O problema
 
 As informações de pessoas ficavam em abas soltas de uma planilha (cadastro, promoções, férias, desligamentos).
